@@ -28,7 +28,11 @@ jobs:
     name: Unsigned .ipa
     # The package uses the same iOS 27 toolchain as the manually dispatched
     # native regression lane. Keep the package verifier and roots policy below.
-    runs-on: macos-26-intel
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
     steps:
       - uses: actions/checkout@v5
         with:
