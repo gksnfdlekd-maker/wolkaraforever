@@ -68,7 +68,7 @@ jobs:
         # The same inputs a source build uses, including this Mac's public root certificates:
         # without them the client cannot validate Battle.net and every login is refused.
         # package_ipa.sh refuses the switch that would leave them out.
-        run: wolkaraforever/tools/package_ipa.sh "$IPA"
+        run: wolkaraforever/tools/package_ipa.sh "$IPA" || { find . -name "ipa-*.log" -path "*logs*" -exec tail -n 150 {} \; ; exit 1; }
 
       - name: Verify the .ipa is what a source build produces
         if: steps.plan.outputs.skip != 'true'
